@@ -165,3 +165,4 @@ body { background: radial-gradient(1200px 500px at 50% -100px, #f6ead0, transpar
 .pp-skeleton > div { aspect-ratio: 4 / 5; }
 
 
+.dashboard .row { margin: 32px auto; padding: 0 32px; }

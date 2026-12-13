@@ -158,7 +158,7 @@ const Checkout = () => {
           <div className="form-group"><label>Town / City<span className="required">*</span></label><input name="city" type="text" value={form.city} onChange={updateForm} required /></div>
           <div className="form-group"><label>State / County<span className="required">*</span></label><select name="county" value={form.county} onChange={updateForm}><option>Nairobi County</option><option>Mombasa County</option><option>Kisumu County</option></select></div>
           <div className="form-group"><label>Phone<span className="required">*</span></label><input name="phoneNumber" type="tel" value={form.phoneNumber} onChange={updateForm} required /></div>
-          <div className="form-group"><label>Email address<span className="required">*</span></label><input name="email" type="email" value={form.email} onChange={updateForm} required /></div>
+          <div className="form-group"><label>Email address<span className="required"></span></label><input name="email" type="email" value={form.email} onChange={updateForm} /></div>
           <div className="form-group"><label>Select Delivery location<span className="required">*</span></label><input name="deliveryLocation" type="text" value={form.deliveryLocation} onChange={updateForm} /></div>
         </div>
         <div className="order-section">
