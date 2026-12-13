@@ -28,6 +28,7 @@ const Navbar = ({ fixed }) => {
     { label: "Men", to: "/?category=Men", isActive: activeCategory === "Men" },
     { label: "Women", to: "/?category=Women", isActive: activeCategory === "Women" },
     { label: "Children", to: "/?category=Kids", isActive: activeCategory === "Kids" },
+    { label: "Track order", to: "/track", isActive: location.pathname === "/track" },
   ];
 
   useEffect(() => {
