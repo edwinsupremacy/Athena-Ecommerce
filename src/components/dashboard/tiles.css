@@ -1,0 +1,18 @@
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1296px; margin: 32px auto; padding: 0 16px; }
+.tile { position: relative; overflow: hidden; display: flex; align-items: center; gap: 18px; min-height: 180px; padding: 24px; border-radius: 22px; text-decoration: none; color: #fff; transition: transform .25s, box-shadow .25s; }
+.tile.men { background: linear-gradient(135deg, #2c1a12, #6b442c); }
+.tile.women { background: linear-gradient(135deg, #5a1f33, #a84a5c); }
+.tile.kids { background: linear-gradient(135deg, #14433f, #2b7a6b); }
+.tile::before { content: ""; position: absolute; width: 220px; height: 220px; right: -60px; top: -80px; border: 28px solid rgba(255,255,255,.08); border-radius: 50%; }
+.tile svg { width: 104px; height: 104px; flex: none; transition: transform .35s; }
+.tile strong { display: block; font: 700 26px var(--font-display); }
+.tile em { font-style: normal; font-size: 13px; opacity: .85; }
+.tile:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(44,26,18,.3); }
+.tile:hover svg { transform: rotate(-8deg) scale(1.12); }
+@media (max-width: 768px) {
+  .tiles { gap: 8px; }
+  .tile { flex-direction: column; min-height: 130px; padding: 12px; text-align: center; }
+  .tile svg { width: 60px; height: 60px; }
+  .tile strong { font-size: 16px; }
+  .tile em { display: none; }
+}

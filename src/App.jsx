@@ -1,5 +1,5 @@
+import { BrowserRouter, Routes, Route, useLocation, useParams } from "react-router-dom";
 import React, { useEffect, useRef, useState } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar/Navbar";
 import Dashboard from "./components/dashboard/dashboard";
 import ProductPage from "./components/ProductPage/ProductPage";
@@ -7,7 +7,15 @@ import CartPage from "./components/CartPage/CartPage";
 import Checkout from "./components/Checkout/Checkout";
 import { CartProvider } from "./context/CartContext";
 import NotFound from "./shared/Pages/NotFound";
+import Footer from "./components/Footer/Footer";
+import CartDrawer from "./components/CartDrawer/CartDrawer";
+import TrackOrder from "./components/TrackOrder/TrackOrder";
 
+
+const ProductRoute = () => {
+  const { id } = useParams();
+  return <ProductPage key={id} />;
+};
 
 const AppRoutes = () => {
   const dashboardBodyRef = useRef(null);
@@ -40,11 +48,14 @@ const AppRoutes = () => {
           path="/"
           element={<Dashboard dashboardBodyRef={dashboardBodyRef} />}
         />
-        <Route path="/product/:id" element={<ProductPage />} />
+        <Route path="/product/:id" element={<ProductRoute />} />
+        <Route path="/track" element={<TrackOrder />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+        <CartDrawer />
+        <Footer />
     </div>
   );
 };

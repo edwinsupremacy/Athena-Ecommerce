@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./Checkout.css";
+import { errorMessage } from "../../utils/errorMessage";
 import mpesa from "../../assets/svg/m-pesa.svg";
 import { checkout, getOrderStatus } from "../../api/catalog";
 import { useCart } from "../../context/CartContext";
@@ -29,7 +30,7 @@ const Checkout = () => {
   const placeOrder = async () => {
     setError("");
     if (items.length === 0) return setError("Your cart is empty.");
-    if (!form.firstName || !form.secondName || !form.phoneNumber || !form.email || !form.streetAddress || !form.city || !form.deliveryLocation) {
+    if (!form.firstName || !form.secondName || !form.phoneNumber || !form.streetAddress || !form.city || !form.deliveryLocation) {
       return setError("Please complete all required delivery details.");
     }
 
@@ -39,7 +40,7 @@ const Checkout = () => {
         firstName: form.firstName,
         secondName: form.secondName,
         phoneNumber: form.phoneNumber,
-        email: form.email,
+        email: form.email.trim() || null,
         deliveryLocation: [form.deliveryLocation, form.streetAddress, form.apartment, form.city, form.county, form.country].filter(Boolean).join(", "),
         modeOfCollection: 0,
         items: items.map((item) => ({ itemId: item.id, size: item.size, quantity: item.quantity })),
@@ -49,7 +50,7 @@ const Checkout = () => {
       setPaymentStatus("pending");
       toast.success(`Order ${result.orderReference} created — check your phone`);
     } catch (requestError) {
-      const message = requestError.response?.data || "Unable to place your order. Please try again.";
+      const message = errorMessage(requestError, "Unable to place your order. Please try again.");
       setError(message);
       toast.error(message);
     } finally {
@@ -57,7 +58,6 @@ const Checkout = () => {
     }
   };
 
-  // Polls order status once an order has been created and we're waiting on M-Pesa.
   useEffect(() => {
     if (paymentStatus !== "pending" || !orderRef) return;
 
@@ -118,6 +118,7 @@ const Checkout = () => {
           <div className="status-icon success-icon">✓</div>
           <h2>Payment received</h2>
           <p>Your order <strong>{orderRef}</strong> is confirmed.</p>
+          <p><a href="/track">Track your order</a></p>
           {receiptNumber && <p className="receipt-number">M-Pesa receipt: {receiptNumber}</p>}
           <a href="/" className="place-order-btn status-action">Continue shopping</a>
         </div>
@@ -157,7 +158,7 @@ const Checkout = () => {
           <div className="form-group"><label>Town / City<span className="required">*</span></label><input name="city" type="text" value={form.city} onChange={updateForm} required /></div>
           <div className="form-group"><label>State / County<span className="required">*</span></label><select name="county" value={form.county} onChange={updateForm}><option>Nairobi County</option><option>Mombasa County</option><option>Kisumu County</option></select></div>
           <div className="form-group"><label>Phone<span className="required">*</span></label><input name="phoneNumber" type="tel" value={form.phoneNumber} onChange={updateForm} required /></div>
-          <div className="form-group"><label>Email address<span className="required">*</span></label><input name="email" type="email" value={form.email} onChange={updateForm} required /></div>
+          <div className="form-group"><label>Email address<span className="required"></span></label><input name="email" type="email" value={form.email} onChange={updateForm} /></div>
           <div className="form-group"><label>Select Delivery location<span className="required">*</span></label><input name="deliveryLocation" type="text" value={form.deliveryLocation} onChange={updateForm} /></div>
         </div>
         <div className="order-section">

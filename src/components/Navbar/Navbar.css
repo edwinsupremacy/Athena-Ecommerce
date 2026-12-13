@@ -43,9 +43,9 @@
   flex-shrink: 0;
 }
 .toggle-icon svg { flex-shrink: 0; }
-.toggle-icon svg:hover { color: #ffbe46; }
+.toggle-icon svg:hover { color: #2c1a12; }
 
-.search-box { display: flex; align-items: center; background: #ffbe46; padding: 5px 10px; border-radius: 50px; }
+.search-box { display: flex; align-items: center; background: #5a3623; padding: 5px 10px; border-radius: 50px; }
 .search-box input { padding: 6px; background: transparent; border: 0; outline: 0; color: #fff; font-size: 18px; max-width: 200px; }
 .search-box input::placeholder { color: #fff; }
 .search-box img { width: 20px; cursor: pointer; }
@@ -228,3 +228,6 @@
 @media (max-width: 380px) {
   .logo { width: 38px; height: 38px; }
 }
+
+
+.navbar, .navbar.navbar-fixed { position: sticky; top: 0; z-index: 100; animation: none; }

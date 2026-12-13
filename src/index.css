@@ -24,10 +24,8 @@
 }
 
 html, body {
-  /* The single most common cause of "sideways scrolling" bugs on mobile:
-     one element slightly wider than the viewport (a fixed-width image,
-     an un-wrapped long word) creates horizontal scroll on the whole page. */
-  overflow-x: hidden;
+ 
+  overflow-x: clip;;
   width: 100%;
 }
 
@@ -105,3 +103,66 @@ html {
   scrollbar-width: thin;
   scrollbar-color: var(--brass) transparent;
 }
+
+
+body { background: radial-gradient(1200px 500px at 50% -100px, #f6ead0, transparent), var(--paper); }
+.container { background: transparent; }
+
+.hero { position: relative; height: 440px; }
+.hero-text { position: absolute; z-index: 1; left: 96px; bottom: 56px; max-width: 420px; color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.7); pointer-events: none; }
+.hero-text h1 { color: #fff; font-size: clamp(28px, 4vw, 48px); }
+.hero-text button { pointer-events: auto; margin-top: 16px; padding: 13px 28px; border: 0; border-radius: 30px; background: #ffbe46; font-weight: 700; cursor: pointer; }
+
+
+.row h2 { margin-bottom: 14px; }
+.row-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.card { background: #fff; border-width: 1px; border-radius: 16px; overflow: hidden; }
+.card:hover { box-shadow: 0 18px 36px rgba(44,26,18,.14); }
+
+.drawer-shade { position: fixed; inset: 0; background: rgba(33,23,18,.45); z-index: 1100; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(92vw, 380px); z-index: 1101; background: #fff; padding: 20px; display: flex; flex-direction: column; gap: 14px; animation: slide-in .25s ease; }
+.drawer header, .drawer li { display: flex; align-items: center; gap: 12px; }
+.drawer header { justify-content: space-between; }
+.drawer ul { list-style: none; flex: 1; overflow-y: auto; }
+.drawer li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.drawer li img { width: 60px; height: 70px; object-fit: cover; border-radius: 8px; }
+.drawer li div { flex: 1; display: flex; flex-direction: column; font-size: 14px; }
+.drawer button { border: 0; background: none; cursor: pointer; }
+.drawer-total { font-weight: 700; }
+.drawer-link { display: block; text-align: center; padding: 13px; border-radius: 30px; border: 1px solid var(--leather); color: var(--leather); text-decoration: none; font-weight: 600; }
+.drawer-link.solid { background: var(--leather); color: #fff; }
+@keyframes slide-in { from { transform: translateX(100%); } }
+
+.site-footer { margin-top: 56px; padding: 32px 16px; text-align: center; color: #f1e0bd; background: linear-gradient(135deg, #2c1a12, #5a3623); }
+.site-footer ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 36px; margin-bottom: 20px; }
+.site-footer li { display: flex; align-items: center; gap: 10px; }
+
+.track { max-width: 560px; margin: 48px auto; padding: 0 16px; }
+.track form { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.track input { padding: 13px; border: 1px solid var(--line-strong); border-radius: 10px; font-size: 16px; }
+.track button { padding: 13px; border: 0; border-radius: 30px; background: var(--leather); color: #fff; font-weight: 700; }
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; margin: 24px 0; font-size: 13px; }
+.timeline li { border-top: 6px solid var(--line); padding-top: 10px; color: var(--ink-soft); transition: border-color .4s; }
+.timeline li.done { border-color: var(--brass); color: var(--ink); font-weight: 700; }
+
+@media (max-width: 768px) {
+  .hero { height: 260px; }
+  .hero-text { left: 32px; bottom: 36px; right: 32px; }
+  .hero-text p { display: none; }
+  .row-grid { grid-template-columns: repeat(2, 1fr); }
+  .tiles { gap: 8px; }
+  .tile { height: 130px; }
+  .tile span { font-size: 16px; }
+}
+
+.ui-error { max-width: 520px; margin: 64px auto; padding: 36px 24px; text-align: center; background: #fff; border: 1px solid #f0c9c0; border-radius: 18px; }
+.ui-error svg { color: #b3261e; }
+.ui-error p { margin: 8px 0 20px; color: var(--ink-soft); }
+.ui-error button, .ui-error a { padding: 11px 20px; border-radius: 30px; border: 1px solid var(--leather); background: #fff; color: var(--leather); text-decoration: none; cursor: pointer; }
+.checkout-error { background: #fdecea; color: #b3261e; padding: 12px; border-radius: 10px; }
+.pp-skeleton { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+.pp-skeleton > div { aspect-ratio: 4 / 5; }
+
+
+.dashboard .row { margin: 32px auto; padding: 0 32px; }
